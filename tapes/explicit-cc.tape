@@ -14,7 +14,7 @@ Sleep 1s
 Type "reply with test 123."
 Sleep 500ms
 Enter
-Sleep 10s
+Sleep 5s
 Type "/context"
 Sleep 500ms
 Enter

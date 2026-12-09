@@ -1,6 +1,7 @@
 Diagnostic Dumper
-Generated: 2026-12-09T13:49:44+13:00
+Generated: 2026-12-09T13:57:42+13:00
 Workspace: c:\_PROGRAMMING\LLMS\ex6_website
-Errors: 0 | Warnings: 0 | Information: 0 | Hints: 0
+Errors: 1 | Warnings: 0 | Information: 0 | Hints: 0
 
-No diagnostics.
+demo/tui/shop/cart.py
+  1:6 [ERROR] Pylance (reportMissingImports): Import "shop.pricing" could not be resolved

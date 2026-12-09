@@ -27,14 +27,14 @@ Hide
 Type "/crash"
 Enter
 Sleep 2s
-Type `for /d %d in ("%APPDATA%\ex6\logs\explicit-*") do @set DUMP=%d\context_dump.txt`
+Type `for /d %d in ("%APPDATA%\ex6\logs\explicit-*") do @copy /y "%d\context_dump.txt" . >nul`
 Enter
 Type "cls"
 Enter
 Sleep 1s
 Show
 
-Type "type %DUMP%"
+Type "type context_dump.txt"
 Sleep 500ms
 Enter
 Sleep 1s
