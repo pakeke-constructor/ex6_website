@@ -5,68 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ex6</title>
 <meta name="description" content="an agent harness that feels like vim">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<nav>
+  <a href="#">ex6</a>
+  <a href="https://github.com/pakeke-constructor/ex6">[github]</a>
+</nav>
+
 <header>
-<pre class="logo" aria-label="ex6">
-███████╗██╗  ██╗ ██████╗
-██╔════╝╚██╗██╔╝██╔════╝
-█████╗   ╚███╔╝ ███████╗
-██╔══╝   ██╔██╗ ██╔═══██╗
-███████╗██╔╝ ██╗╚██████╔╝
-╚══════╝╚═╝  ╚═╝ ╚═════╝
-</pre>
-<p>an agent harness that feels like vim</p>
+<pre class="logo" aria-label="ex6"><b>███████</b><i>╗</i><b>██</b><i>╗</i>  <b>██</b><i>╗</i> <b>██████</b><i>╗</i>
+<b>██</b><i>╔════╝╚</i><b>██</b><i>╗</i><b>██</b><i>╔╝</i><b>██</b><i>╔════╝</i>
+<b>█████</b><i>╗</i>   <i>╚</i><b>███</b><i>╔╝</i> <b>███████</b><i>╗</i>
+<b>██</b><i>╔══╝</i>   <b>██</b><i>╔</i><b>██</b><i>╗</i> <b>██</b><i>╔═══</i><b>██</b><i>╗</i>
+<b>███████</b><i>╗</i><b>██</b><i>╔╝</i> <b>██</b><i>╗╚</i><b>██████</b><i>╔╝</i>
+<i>╚══════╝╚═╝</i>  <i>╚═╝</i> <i>╚═════╝</i></pre>
+  <p class="tagline">an agent harness that feels like vim<span class="cursor">█</span></p>
+  <div class="box install">
+    <span class="title">install</span>
+    <code><span class="dim">$</span> curl -O https://raw.githubusercontent.com/pakeke-constructor/ex6/master/ex6.py</code>
+    <button data-copy="curl -O https://raw.githubusercontent.com/pakeke-constructor/ex6/master/ex6.py">[copy]</button>
+  </div>
 </header>
 
 <main>
 
-<section>
+<section id="explicit">
+  <div class="rule">01</div>
   <h2>ex6 = explicit.</h2>
   <p>In ex6, you control every single token. Nothing is hidden. View or change the context window at any point.</p>
   <div class="split">
-    <figure><video src="media/explicit-cc.webm" autoplay loop muted playsinline></video><figcaption>claude-code</figcaption></figure>
-    <figure><video src="media/explicit-ex6.webm" autoplay loop muted playsinline></video><figcaption>ex6</figcaption></figure>
+    <figure class="box"><span class="title">claude-code</span><div class="screen"><video src="media/explicit-cc.webm" autoplay loop muted playsinline></video></div></figure>
+    <figure class="box ex6"><span class="title">ex6</span><div class="screen"><video src="media/explicit-ex6.webm" autoplay loop muted playsinline></video></div></figure>
   </div>
 </section>
 
-<section>
+<section id="tui">
+  <div class="rule">02</div>
   <h2>built-in TUI.</h2>
   <p>what's more readable to you?</p>
   <div class="split">
-    <figure><video src="media/tui-cc.webm" autoplay loop muted playsinline></video><figcaption>claude-code</figcaption></figure>
-    <figure><video src="media/tui-ex6.webm" autoplay loop muted playsinline></video><figcaption>ex6</figcaption></figure>
+    <figure class="box"><span class="title">claude-code</span><div class="screen"><video src="media/tui-cc.webm" autoplay loop muted playsinline></video></div></figure>
+    <figure class="box ex6"><span class="title">ex6</span><div class="screen"><video src="media/tui-ex6.webm" autoplay loop muted playsinline></video></div></figure>
   </div>
 </section>
 
-<section>
+<section id="agents">
+  <div class="rule">03</div>
   <h2>multiple agents, natively.</h2>
   <div class="split">
-    <figure><video src="media/agents.webm" autoplay loop muted playsinline></video><figcaption>many agents, one control plane</figcaption></figure>
-    <figure><video src="media/subagents.webm" autoplay loop muted playsinline></video><figcaption>you can also see subagents!</figcaption></figure>
+    <figure class="box ex6"><span class="title">agents</span><div class="screen"><video src="media/agents.webm" autoplay loop muted playsinline></video></div></figure>
+    <figure class="box ex6"><span class="title">you can also see subagents!</span><div class="screen"><video src="media/subagents.webm" autoplay loop muted playsinline></video></div></figure>
   </div>
 </section>
 
-<section>
+<section id="scriptable">
+  <div class="rule">04</div>
   <h2>fully scriptable.</h2>
   <div class="split">
-    <figure><video src="media/script-code.webm" autoplay loop muted playsinline></video><figcaption>a plugin</figcaption></figure>
-    <figure><video src="media/script-result.webm" autoplay loop muted playsinline></video><figcaption>the result</figcaption></figure>
+    <figure class="box ex6"><span class="title">_ex6/plugin.py</span><div class="screen"><video src="media/script-code.webm" autoplay loop muted playsinline></video></div></figure>
+    <figure class="box ex6"><span class="title">ex6</span><div class="screen"><video src="media/script-result.webm" autoplay loop muted playsinline></video></div></figure>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <p>one python file. &lt;5000 lines. just copy it.</p>
+  <span class="mode">NORMAL</span>
+  <span>ex6.py</span>
+  <span class="fill"></span>
+  <span class="dim">1 file &middot; &lt;5000 lines</span>
+  <a href="https://github.com/pakeke-constructor/ex6">github</a>
 </footer>
 
 <script>
-// only play videos that are on screen
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play() : e.target.pause()));
 document.querySelectorAll("video").forEach(v => io.observe(v));
+document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => {
+  navigator.clipboard.writeText(b.dataset.copy);
+  b.textContent = "[copied]";
+  setTimeout(() => b.textContent = "[copy]", 1500);
+});
 </script>
 </body>
 </html>

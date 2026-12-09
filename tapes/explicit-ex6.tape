@@ -1,15 +1,42 @@
-# ex6: "reply with test 123." then show context usage.
+# ex6: "reply with test 123.", /dmp, then print the dump (the entire context window).
 Output media/explicit-ex6.webm
 Source tapes/_settings.tape
 
 Hide
-Type "mkdir -p /tmp/ex6-demo/project && cd /tmp/ex6-demo/project && clear" Enter
+Type "cd /d %TEMP%\ex6-demo\explicit && cls"
+Enter
+Type "ex6"
+Enter
+Sleep 5s
 Show
 
-Type "python3 /mnt/c/_PROGRAMMING/LLMS/ex6/ex6.py" Enter
-Sleep 3s
-Type "reply with test 123." Enter
+Sleep 1s
+Type "i"
+Type "reply with test 123."
+Sleep 500ms
+Enter
 Sleep 8s
-# TODO: open ex6's context view here
 Screenshot media/explicit-ex6.png
+Type "/dmp"
+Sleep 500ms
+Enter
+Sleep 3s
+
+# ex6 has no quit command; exit hidden, then show the dump file
+Hide
+Type "/crash"
+Enter
 Sleep 2s
+Type `for /d %d in ("%APPDATA%\ex6\logs\explicit-*") do @set DUMP=%d\context_dump.txt`
+Enter
+Type "cls"
+Enter
+Sleep 1s
+Show
+
+Type "type %DUMP%"
+Sleep 500ms
+Enter
+Sleep 1s
+Screenshot media/explicit-ex6-dump.png
+Sleep 5s
