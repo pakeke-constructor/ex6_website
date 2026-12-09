@@ -85,6 +85,8 @@ section > p em { font-style: normal; color: var(--accent); }
 .controls pre { font: inherit; font-size: 15px; line-height: 1.8; color: var(--dim); }
 .controls i { font-style: normal; color: var(--accent); }
 .controls .faint { color: var(--faint); }
+.controls .etc { font-size: inherit; color: var(--faint); padding: 0; text-decoration: underline dotted; text-underline-offset: 4px; }
+.controls .etc:hover { color: var(--accent); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 48px; }
 
 .screen { aspect-ratio: 16 / 10; background: var(--screen); margin: 1px; }
@@ -136,6 +138,10 @@ section > p em { font-style: normal; color: var(--accent); }
 .msg.tool { --c: #e5c07b; }
 .msg.user { --c: #61afef; }
 .msg.assistant { --c: var(--accent); }
+.msg.help { --c: var(--accent); }
+.msg.help > pre { font-size: 13px; line-height: 1.8; color: var(--dim); }
+.msg.help i { font-style: normal; color: var(--accent); }
+.msg.help .faint { color: var(--faint); }
 
 /* vim statusline */
 footer {

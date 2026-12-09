@@ -1,4 +1,4 @@
-# ex6 with demo/team/_ex6/team.py loaded: 6 agents (3 models x writer/reviewer) on boot.
+# ex6 with demo/team/_ex6/team.py loaded: 4 agents (2 models x writer/reviewer) on boot. transcript.py seeds sol-writer with tool calls.
 Output tapes/_frames/team/
 Source tapes/_settings.tape
 
@@ -10,8 +10,6 @@ Enter
 Sleep 5s
 Show
 
-Sleep 1s
-Type "j"
 Sleep 1s
 Screenshot media/team.png
 Sleep 1s

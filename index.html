@@ -58,7 +58,7 @@
 <i>p</i>     pop message
 <i>cd</i>    clear messages
 <i>cc</i>    clear last message
-<span class="faint">(etc ...)</span></pre></div>
+<button class="etc" id="show-keys">(see all)</button></pre></div>
   <figure class="box ex6 wide"><div class="screen"><video src="media/subagents.webm" autoplay loop muted playsinline></video></div></figure>
 </section>
 
@@ -135,6 +135,33 @@ REVIEWER = Message(<i class="s">"system"</i>, <i class="s">"You review code. Be 
     <div id="ctx-text"></div>
   </div>
 </div>
+
+<template id="keys"><div class="msg help"><span class="title">keys (normal mode)</span><pre><i>j / k</i>        next / prev agent
+<i>a / i / spc</i>  edit the request or prompt (esc returns to NORMAL)
+<i>enter</i>        submit the request
+<i>w</i>            zoom this agent (hide the agent list)
+<i>C-u / C-d</i>    scroll transcript up / down half a page
+<i>/</i>            type a /command
+<i>h</i>            visit nearest waiting request (?), else unseen reply (●)
+<i>g</i>            go: run the agent without a new message
+<i>z</i>            toggle yolo (auto-approve tools)
+<i>s / C-x</i>      stop the agent
+<i>f</i>            fork the agent
+<i>o</i>            fork the agent and type a prompt for the fork
+<i>n</i>            new agent, type a prompt
+<i>yy</i>           yank Nth-last user prompt
+<i>yr</i>           yank Nth-last response
+<i>yc</i>           yank Nth-last code block
+<i>p</i>            pop the last N prompts and everything after them
+<i>dd</i>           delete the current agent
+<i>da</i>           delete all spawned agents (forks, subagents)
+<i>cd</i>           clear messages, keeping the system prompt
+<i>cc</i>           pop last prompt, type a new one
+<i>ca</i>           pop last prompt, edit it
+<i>?</i>            keys and commands
+
+<span class="faint">counts work like vim: 3j  2yy  3dd
+every key is rebindable with @ex6.key</span></pre></div></template>
 
 <script src="bg.js"></script>
 <script src="logo.js"></script>

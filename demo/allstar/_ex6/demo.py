@@ -4,7 +4,7 @@ from ex6 import Context, LLMResult, ResponseChunk
 
 # Scripted LLM: no network. /allstar spawns one agent per word, each says its word.
 
-WORDS = ["somebody", "once", "told", "me", "the", "world"]
+WORDS = ["somebody", "once", "told", "me", "the", "world", "was", "gonna", "roll", "me"]
 IDLE = {
     "OPUS": "anthropic/claude-opus-5.5",
     "SONNET": "anthropic/claude-sonnet-5",

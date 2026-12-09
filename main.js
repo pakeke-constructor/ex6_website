@@ -28,6 +28,12 @@ document.querySelectorAll("[data-ctx]").forEach(b => b.onclick = () => {
   s.onload = () => openCtx(b);
   document.head.append(s);
 });
+document.getElementById("show-keys").onclick = () => {
+  document.getElementById("ctx-title").textContent = "ex6 keys · press ? in ex6";
+  document.getElementById("ctx-text").replaceChildren(document.getElementById("keys").content.cloneNode(true));
+  ctx.hidden = false;
+  document.body.style.overflow = "hidden";
+};
 const closeCtx = () => { ctx.hidden = true; document.body.style.overflow = ""; };
 document.getElementById("ctx-close").onclick = closeCtx;
 ctx.onclick = e => e.target === ctx && closeCtx();

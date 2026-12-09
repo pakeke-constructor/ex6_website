@@ -8,13 +8,12 @@ Enter
 Type "ex6"
 Enter
 Sleep 5s
-Show
-
-Sleep 1500ms
 Type "/allstar"
 Sleep 500ms
 Enter
-Sleep 8s
+Show
+
+Sleep 11s
 
 Hide
 Type "/crash"
