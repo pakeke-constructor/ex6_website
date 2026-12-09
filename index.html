@@ -56,26 +56,26 @@
 
 <section id="scriptable">
   <h2>fully scriptable.</h2>
-  <div class="split">
-    <figure class="box ex6"><span class="title">_ex6/rainbow.py</span><pre class="screen code">import colorsys, time
-import ex6
+  <div class="split bleed">
+    <figure class="box ex6"><span class="title">_ex6/rainbow.py</span><pre class="screen code"><i class="k">import</i> colorsys, time
+<i class="k">import</i> ex6
 
 
-def rainbow(line):
-    def draw(buf, x, y, w):
+<i class="k">def</i> <i class="f">rainbow</i>(line):
+    <i class="k">def</i> <i class="f">draw</i>(buf, x, y, w):
         wr = buf.writer(x, y, w)
-        for i, ch in enumerate(line):
-            hue = (i / 60 + y / 20 - time.time() / 2) % 1
-            r, g, b = colorsys.hsv_to_rgb(hue, 0.55, 1)
-            wr.put(ch, txt_color=(int(r * 255), int(g * 255), int(b * 255)))
-        return wr.lines
-    return draw
+        <i class="k">for</i> i, ch <i class="k">in</i> <i class="b">enumerate</i>(line):
+            hue = (i / <i class="n">60</i> + y / <i class="n">20</i> - time.time() / <i class="n">2</i>) % <i class="n">1</i>
+            r, g, b = colorsys.hsv_to_rgb(hue, <i class="n">0.55</i>, <i class="n">1</i>)
+            wr.put(ch, txt_color=(<i class="b">int</i>(r * <i class="n">255</i>), <i class="b">int</i>(g * <i class="n">255</i>), <i class="b">int</i>(b * <i class="n">255</i>)))
+        <i class="k">return</i> wr.lines
+    <i class="k">return</i> draw
 
 
-@ex6.output_renderer
-def rainbow_replies(lines, msg, ctx):
-    if msg.role == &quot;assistant&quot;:
-        lines[:] = [rainbow(l) if isinstance(l, str) else l for l in lines]</pre></figure>
+<i class="d">@ex6.output_renderer</i>
+<i class="k">def</i> <i class="f">rainbow_replies</i>(lines, msg, ctx):
+    <i class="k">if</i> msg.role == <i class="s">&quot;assistant&quot;</i>:
+        lines[:] = [rainbow(l) <i class="k">if</i> <i class="b">isinstance</i>(l, <i class="b">str</i>) <i class="k">else</i> l <i class="k">for</i> l <i class="k">in</i> lines]</pre></figure>
     <figure class="box ex6"><span class="title">ex6</span><div class="screen"><video src="media/script-result.webm" autoplay loop muted playsinline></video></div></figure>
   </div>
 </section>
