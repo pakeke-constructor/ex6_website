@@ -33,7 +33,7 @@
 
 <section id="explicit">
   <h2>Wanna peek behind the curtain..?</h2>
-  <p>Most harnesses hide context from you.<br>Look; Claude-code VS ex6, exact same prompt:</p>
+  <p>Most harnesses hide context from you.<br>Look what happens when I type a tiny prompt:</p>
   <div class="split">
     <div>
       <figure class="box"><span class="title">claude-code</span><div class="screen"><img src="media/explicit-cc.png" alt="claude-code: reply with test 123." loading="lazy"></div></figure>
@@ -44,6 +44,9 @@
       <button class="show-ctx" data-ctx="ctx-ex6" data-name="ex6" data-tokens="80 tokens">Show context</button>
     </div>
   </div>
+  <p>In this example, 31k tokens were used by Claude-code. Pretty much none of them were needed.<br>And that's not the worst part: Claude-code (and other harnesses) often do a lot of extra dispatching, routing, and invisible invocations / system-reminders behind your back without you knowing.</p>
+  <p>ex6 confronts all of this directly.<br>With ex6, everything is <em>explicit</em>. Every token, every tool, every blip of control flow is controlled by you.</p>
+  <p>And best of all?<br>It achieves this in around 3000 lines of python code. <span class="dim">(Fits in a single context window)</span></p>
 </section>
 
 <section id="agents">
