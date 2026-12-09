@@ -22,6 +22,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ascii grid background, lights up around the cursor (bg.js) */
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent); }
 .dim { color: var(--dim); }

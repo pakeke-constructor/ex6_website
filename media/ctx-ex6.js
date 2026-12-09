@@ -2,7 +2,7 @@ CTX["ctx-ex6"] = [
 {
 "role": "system",
 "name": "",
-"text": "You are a helpful assistant.\n\nRespond concisely, do the simplest approach.\n(etc)\n\nNote: you (the human) decide what goes in here, you have full control over the context-window."
+"text": "You are a helpful assistant running in a harness called ex6.\n\nRespond concisely, do the simplest approach.\n(etc)\n\n(Note: anything can be put here, the system prompt can be customized.)"
 },
 {
 "role": "user",
