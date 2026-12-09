@@ -1,16 +1,16 @@
-import ex6
+# With ex6, you define every agent you use.
+# There is no "default-agent". You must be explicit about everything.
+
+from ex6 import Context, Message
 from _ex6.models import OPUS_LATEST, SOL_LATEST
+# (_ex6 folder is the plugins folder)
 
-# 2 models x 2 roles = 4 agents, on boot.
-
-WRITER = ex6.Message("system", "You write code. Keep it simple.")
-REVIEWER = ex6.Message("system", "You review code. Be brutal.")
-
-MODELS = {"opus": OPUS_LATEST, "sol": SOL_LATEST}
-ROLES = {"writer": WRITER, "reviewer": REVIEWER}
+WRITER = Message("system", "You write code. Keep it simple.")
+REVIEWER = Message("system", "You review code. Be brutal.")
 
 def setup(app):
-    for name, model in MODELS.items():
-        for role, prompt in ROLES.items():
-            ctx = ex6.Context(app, f"{name}-{role}", model, messages=[prompt])
-            app.tui.add_context(ctx)
+    t = app.tui
+    t.add_context(Context(app, "opus-writer", OPUS_LATEST, messages=[WRITER]))
+    t.add_context(Context(app, "opus-reviewer", OPUS_LATEST, messages=[REVIEWER]))
+    t.add_context(Context(app, "sol-writer", SOL_LATEST, messages=[WRITER]))
+    t.add_context(Context(app, "sol-reviewer", SOL_LATEST, messages=[REVIEWER]))

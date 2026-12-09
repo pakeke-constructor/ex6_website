@@ -33,7 +33,7 @@
 
 <section id="explicit">
   <h2>Wanna peek behind the curtain..?</h2>
-  <p>Context-management is important, and most harnesses hide it from you.<br>Take a look:</p>
+  <p>Most harnesses hide context from you.<br>Look; Claude-code VS ex6, exact same prompt:</p>
   <div class="split">
     <div>
       <figure class="box"><span class="title">claude-code</span><div class="screen"><img src="media/explicit-cc.png" alt="claude-code: reply with test 123." loading="lazy"></div></figure>
@@ -54,22 +54,22 @@
 <section id="scriptable">
   <h2>Fully scriptable:</h2>
   <div class="split bleed">
-    <figure class="box ex6"><span class="title">_ex6/team.py</span><pre class="screen code"><i class="k">import</i> ex6
+    <figure class="box ex6"><span class="title">_ex6/team.py</span><pre class="screen code"><i class="c"># With ex6, you define every agent you use.</i>
+<i class="c"># There is no "default-agent". You must be explicit about everything.</i>
+
+<i class="k">from</i> ex6 <i class="k">import</i> Context, Message
 <i class="k">from</i> _ex6.models <i class="k">import</i> OPUS_LATEST, SOL_LATEST
+<i class="c"># (_ex6 folder is the plugins folder)</i>
 
-<i class="c"># 2 models x 2 roles = 4 agents, on boot.</i>
-
-WRITER = ex6.Message(<i class="s">"system"</i>, <i class="s">"You write code. Keep it simple."</i>)
-REVIEWER = ex6.Message(<i class="s">"system"</i>, <i class="s">"You review code. Be brutal."</i>)
-
-MODELS = {<i class="s">"opus"</i>: OPUS_LATEST, <i class="s">"sol"</i>: SOL_LATEST}
-ROLES = {<i class="s">"writer"</i>: WRITER, <i class="s">"reviewer"</i>: REVIEWER}
+WRITER = Message(<i class="s">"system"</i>, <i class="s">"You write code. Keep it simple."</i>)
+REVIEWER = Message(<i class="s">"system"</i>, <i class="s">"You review code. Be brutal."</i>)
 
 <i class="k">def</i> <i class="f">setup</i>(app):
-    <i class="k">for</i> name, model <i class="k">in</i> MODELS.items():
-        <i class="k">for</i> role, prompt <i class="k">in</i> ROLES.items():
-            ctx = ex6.Context(app, <i class="s">f"</i>{name}<i class="s">-</i>{role}<i class="s">"</i>, model, messages=[prompt])
-            app.tui.add_context(ctx)</pre></figure>
+    t = app.tui
+    t.add_context(Context(app, <i class="s">"opus-writer"</i>, OPUS_LATEST, messages=[WRITER]))
+    t.add_context(Context(app, <i class="s">"opus-reviewer"</i>, OPUS_LATEST, messages=[REVIEWER]))
+    t.add_context(Context(app, <i class="s">"sol-writer"</i>, SOL_LATEST, messages=[WRITER]))
+    t.add_context(Context(app, <i class="s">"sol-reviewer"</i>, SOL_LATEST, messages=[REVIEWER]))</pre></figure>
     <figure class="box ex6"><span class="title">ex6</span><div class="screen"><img src="media/team.png" alt="ex6: 4 agents, writer + reviewer per model" loading="lazy"></div></figure>
     <figure class="box ex6"><span class="title">_ex6/rainbow.py</span><pre class="screen code"><i class="k">import</i> colorsys, time
 <i class="k">import</i> ex6
