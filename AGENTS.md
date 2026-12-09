@@ -85,6 +85,7 @@ Show, don't tell.
 ## Recording:
 - `export PATH="/c/_INSTALLS/vhs:$PATH"`
 - `py tapes/setup.py <demo>`, then `vhs tapes/<name>.tape`.
+- If `tapes/<name>.py` exists, run that instead (does setup + vhs + post-processing): `py tapes/<name>.py`.
 - claude-code runs with a clean config made by `setup.py` (no extensions).
 
 ## Files:

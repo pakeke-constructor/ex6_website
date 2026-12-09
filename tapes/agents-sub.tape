@@ -1,6 +1,11 @@
-# ex6: an agent spawns subagents; they show up in the list, and j opens a subagent's own context window.
+# ex6: an agent spawns subagents (scripted LLM, see demo/agents/_ex6/demo.py); j/k inspects their context windows.
+# Run via: py tapes/agents-sub.py
 Output media/subagents.webm
 Source tapes/_settings.tape
+# shown at full page width: big cells so it stays crisp
+Set FontSize 24
+Set Width 1280
+Set Height 800
 
 Hide
 # bash tool needs git.exe from Git\cmd (vhs launched from Git Bash puts mingw64\bin first)
@@ -11,29 +16,19 @@ Enter
 Type "ex6"
 Enter
 Sleep 5s
-Show
-
-Sleep 1s
 Type "i"
 Type "review todo.py, store.py and test_todo.py for bugs: one subagent per file, in parallel"
-Sleep 500ms
 Enter
-Wait+Screen@60s /opus\.\w{3}/
-Sleep 3s
-Screenshot media/subagents.png
+Sleep 1500ms
+Show
 
-# inspect the subagents' context windows
+Sleep 2500ms
 Type "j"
-Sleep 4s
-Screenshot media/subagents-ctx.png
+Sleep 3s
 Type "j"
-Sleep 4s
-Type "j"
-Sleep 4s
-Type "kkk"
-Sleep 12s
-Screenshot media/subagents-done.png
-Sleep 2s
+Sleep 3s
+Type "kk"
+Sleep 7s
 
 Hide
 Type "/crash"

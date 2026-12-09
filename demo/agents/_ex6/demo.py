@@ -1,25 +1,100 @@
+import functools, itertools, time
+from types import SimpleNamespace
 import ex6
-from ex6 import Context
-from _ex6.agents import READ, WRITE, SHELL, SUBAGENTS
+from ex6 import Context, LLMResult, ResponseChunk
+from _ex6 import tools as T
+from _ex6.agents import READ, WRITE, SHELL
 from _ex6.tools import ENV_PROMPT
-from _ex6.provider_openrouter import invoke_openrouter
+
+# Scripted LLM: every run plays the same turns (tools still run for real), so the recording is repeatable.
 
 SYSTEM = ex6.Message("system", """\
 You are a coding agent in a small python repo. Be terse: plain text, no markdown headers.
 Do the task directly, check your work (tests: `py -m unittest -q`), then reply in 1-3 lines.""", overview="system")
 
-AGENTS = [
-    ("opus", "anthropic/claude-opus-5.5"),
-    ("sonnet", "anthropic/claude-sonnet-5.5"),
-    ("sol", "openai/gpt-6.2-sol"),
-    ("gemini", "google/gemini-3.8-flash"),
-]
+TASKS = {
+    "todo.py": "Review todo.py for bugs. Reply with a short list.",
+    "store.py": "Review store.py for bugs. Reply with a short list.",
+    "test_todo.py": "Review test_todo.py for bugs. Run the tests. Reply with a short list.",
+}
+
+# per file: (delay, tool_name, args) turns, then (delay, final reply). Timed so the subagents are still busy while j/k inspects them.
+SUB_SCRIPT = {
+    "todo.py": [
+        (1.5, "read_file", {"path": "todo.py"}),
+        (2.0, "search", {"pattern": "done", "file_glob": "**/*.py"}),
+        (5.5, "- `done` crashes on a bad or missing index\n- `main` re-saves on plain `list`"),
+    ],
+    "store.py": [
+        (2.5, "read_file", {"path": "store.py"}),
+        (4.0, "search", {"pattern": "PATH", "file_glob": "**/*.py"}),
+        (3.0, "- `save` isn't atomic: a crash corrupts todo.json\n- files are never closed\n- PATH is relative to cwd"),
+    ],
+    "test_todo.py": [
+        (2.0, "read_file", {"path": "test_todo.py"}),
+        (3.0, "bash", {"command": "py -m unittest -q"}),
+        (3.0, "- `test_done_is_one_based` fails: `done` is 0-based\n- no tests for store.py"),
+    ],
+}
+
+MAIN_REPLY = """\
+3 reviewers done:
+- test_todo.py: `test_done_is_one_based` fails, `done` is 0-based
+- store.py: `save` isn't atomic, files never closed
+- todo.py: `done` crashes on a bad index"""
+
+
+def stream(text):
+    for word in text.split(" "):
+        time.sleep(0.04)
+        yield ResponseChunk("text", word + " ")
+
+
+def turns_since_user(ctx):
+    msgs = ctx.get_messages()
+    i = max(n for n, m in enumerate(msgs) if m.role == "user")
+    return sum(m.role == "assistant" for m in msgs[i:]), msgs[i]
+
+
+def call(name, args):
+    return LLMResult(tool_calls=[{"id": f"{name}-{time.time_ns()}", "name": name, "args": args}], finish_reason="tool_calls")
+
+
+def invoke_scripted(ctx):
+    n, user = turns_since_user(ctx)
+    if "tools:subagent_depth" in ctx.data:
+        f = next(f for f, task in TASKS.items() if task in str(user.content))
+        step = SUB_SCRIPT[f][n]
+        time.sleep(step[0])
+        if len(step) == 2:
+            yield from stream(step[1])
+            yield LLMResult()
+        else:
+            yield call(*step[1:])
+    elif n == 0:
+        time.sleep(1.0)
+        yield from stream("One reviewer per file.")
+        yield LLMResult(tool_calls=[{"id": f"sub-{f}", "name": "subagent", "args": {"msg": t, "fork": False}} for f, t in TASKS.items()], finish_reason="tool_calls")
+    else:
+        time.sleep(1.0)
+        yield from stream(MAIN_REPLY)
+        yield LLMResult()
+
+
+# fixed subagent ids, spawned in a fixed order (tool calls run on parallel threads; newest is listed first)
+_ids = itertools.cycle(["e91", "7c2", "a3f"])
+T.uuid = SimpleNamespace(uuid4=lambda: SimpleNamespace(hex=next(_ids)))
+
+
+@functools.wraps(T.subagent)
+def subagent(ctx, msg, fork=True):
+    time.sleep(0.15 * (2 - list(TASKS.values()).index(msg)))
+    return T.subagent(ctx, msg, fork)
 
 
 def setup(app: ex6.App):
-    tools = READ + WRITE + SHELL + SUBAGENTS
-    for name, model in AGENTS:
-        ctx = Context(app, name, model=model, reasoning="low", messages=[SYSTEM.with_tools(tools), ENV_PROMPT], invoke_llm=invoke_openrouter)
-        ctx.yolo = True
-        app.tui.add_context(ctx)
-    app.tui.current = app.tui.favorite = app.tui.contexts[0]
+    tools = READ + WRITE + SHELL + [subagent]
+    ctx = Context(app, "opus", model="anthropic/claude-opus-5.5", reasoning="low", messages=[SYSTEM.with_tools(tools), ENV_PROMPT], invoke_llm=invoke_scripted)
+    ctx.yolo = True
+    app.tui.add_context(ctx)
+    app.tui.current = app.tui.favorite = ctx

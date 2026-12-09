@@ -1,4 +1,5 @@
 # claude-code (stock config): "reply with test 123."
+# Run via `py tapes/explicit-cc.py` (it also crops out the startup notices).
 Output media/explicit-cc.webm
 Source tapes/_settings.tape
 # panel is shown ~500px wide: fewer, bigger cells so it stays readable
