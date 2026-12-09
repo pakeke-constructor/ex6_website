@@ -37,11 +37,11 @@
   <div class="split">
     <div>
       <figure class="box"><span class="title">claude-code</span><div class="screen"><img src="media/explicit-cc.png" alt="claude-code: reply with test 123." loading="lazy"></div></figure>
-      <button class="show-ctx" data-ctx="ctx-cc" data-name="claude-code" data-tokens="~31k tokens">Show context</button>
+      <button class="show-ctx" data-ctx="ctx-cc" data-name="claude-code" data-tokens="~31k tokens">Show context (31,000 toks)</button>
     </div>
     <div>
       <figure class="box ex6"><span class="title">ex6</span><div class="screen"><img src="media/explicit-ex6.png" alt="ex6: reply with test 123." loading="lazy"></div></figure>
-      <button class="show-ctx" data-ctx="ctx-ex6" data-name="ex6" data-tokens="80 tokens">Show context</button>
+      <button class="show-ctx" data-ctx="ctx-ex6" data-name="ex6" data-tokens="80 tokens">Show context (80 toks)</button>
     </div>
   </div>
   <p>In this example, 31k tokens were used by Claude-code. Pretty much none of them were needed.<br>And that's not the worst part: Claude-code (and other harnesses) often do a lot of extra dispatching, routing, and invisible invocations / system-reminders without you knowing.</p>
@@ -59,15 +59,15 @@
 <i>p</i>     pop message
 <i>cd</i>    clear messages
 <i>cc</i>    clear last message
-<button class="etc" id="show-keys">(see all)</button></pre></div>
+<button class="show-ctx" id="show-keys">See all</button></pre></div>
   <figure class="box ex6"><div class="screen"><video src="media/subagents.webm" autoplay loop muted playsinline></video></div></figure>
   </div>
 </section>
 
 <section id="specialized">
   <h2>Different agents for different tasks.</h2>
-  <p>Most other harnesses (pi, codex, ccode) have 1 system prompt, and 1 agent running.<br>But that doesn't fit for everything: different system-prompts and different tools fit different purposes.</p>
-  <p>With ex6, you can have a whole platter of agents, each one specialized and tuned for different purposes.</p>
+  <p>Most other harnesses (pi, codex, ccode) have 1 system prompt, and 1 agent running.<br>ex6's design philosophy believes that different prompts and tools fit different purposes.</p>
+  <p>With ex6, you can have a whole platter of agents, each specialized for it's own purpose.</p>
 </section>
 
 <section id="scriptable">
