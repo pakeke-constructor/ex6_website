@@ -33,7 +33,7 @@
 
 <section id="explicit">
   <h2>Wanna peek behind the curtain..?</h2>
-  <p>Most harnesses hide context from you.<br>Look what happens when I type a tiny prompt:</p>
+  <p>Most harnesses hide context from you.<br>Look what happens when I prompt "reply with test 123":</p>
   <div class="split">
     <div>
       <figure class="box"><span class="title">claude-code</span><div class="screen"><img src="media/explicit-cc.png" alt="claude-code: reply with test 123." loading="lazy"></div></figure>
@@ -52,6 +52,7 @@
 <section id="agents">
   <h2>How to use ex6?</h2>
   <p>ex6 is multi-agent by design. Type a prompt and press enter to invoke.</p>
+  <div class="split side">
   <div class="box controls"><span class="title">controls</span><pre><i>k/j</i>   switch agents
 <i>a/i</i>   enter INSERT mode
 <i>f</i>     fork
@@ -59,7 +60,14 @@
 <i>cd</i>    clear messages
 <i>cc</i>    clear last message
 <button class="etc" id="show-keys">(see all)</button></pre></div>
-  <figure class="box ex6 wide"><div class="screen"><video src="media/subagents.webm" autoplay loop muted playsinline></video></div></figure>
+  <figure class="box ex6"><div class="screen"><video src="media/subagents.webm" autoplay loop muted playsinline></video></div></figure>
+  </div>
+</section>
+
+<section id="specialized">
+  <h2>Different agents for different tasks.</h2>
+  <p>Most other harnesses (pi, codex, ccode) have 1 system prompt, and 1 agent running.<br>But that doesn't fit for everything: different system-prompts and different tools fit different purposes.</p>
+  <p>With ex6, you can have a whole platter of agents, each one specialized and tuned for different purposes.</p>
 </section>
 
 <section id="scriptable">
