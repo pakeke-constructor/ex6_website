@@ -41,7 +41,7 @@
     a.font = `500 ${ts}px 'JetBrains Mono', monospace`; a.textBaseline = "middle"; a.textAlign = "center";
     for (let l = 1; l < LV; l++) {
       const k = l / (LV - 1);
-      a.globalAlpha = .15 + .85 * k; a.fillStyle = `hsl(182 ${30 + 20 * k}% ${22 + 50 * k * k}%)`;
+      a.globalAlpha = .15 + .7 * k; a.fillStyle = `hsl(182 ${20 + 10 * k}% ${22 + 12 * k * k}%)`;
       for (let q = 0; q < CH.length; q++) a.fillText(CH[q], (q + .5) * ts, (l + .5) * ts);
     }
     draw(performance.now());
