@@ -1,5 +1,5 @@
 # ex6 with demo/pong/_ex6/pong.py loaded: /pong opens a game of pong, bots on both paddles.
-Output media/pong.webm
+Output tapes/_frames/pong/
 Source tapes/_settings.tape
 
 Hide
@@ -14,9 +14,7 @@ Sleep 1s
 Type "/pong"
 Sleep 500ms
 Enter
-Sleep 6s
-Screenshot media/pong.png
-Sleep 5s
+Sleep 11s
 
 Hide
 Escape

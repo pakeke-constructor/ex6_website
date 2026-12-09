@@ -1,7 +1,6 @@
-# ex6 with demo/doom/_ex6/doom.py loaded: /doom opens a raycaster in a panel. ~10s of running around at 2x.
-Output media/doom.webm
+# ex6 with demo/doom/_ex6/doom.py loaded: /doom opens a raycaster in a panel. ~10s of running around, sped up 2x by record.py.
+Output tapes/_frames/doom/
 Source tapes/_settings.tape
-Set PlaybackSpeed 2
 
 Hide
 Type "cd /d %TEMP%\ex6-demo\doom && cls"
@@ -17,7 +16,6 @@ Show
 # up the hall, shoot the imp ahead
 Up@80ms 10
 Sleep 400ms
-Screenshot media/doom.png
 Space
 Sleep 800ms
 # turn left, shoot the imp by the pillar

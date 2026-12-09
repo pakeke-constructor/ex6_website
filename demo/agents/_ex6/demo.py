@@ -143,7 +143,7 @@ def setup(app: ex6.App):
         return app.tui.add_context(c)
 
     def idle(name, model, prompt, reply):
-        agent(name, model, [ex6.Message("user", prompt), ex6.Message("assistant", reply)])
+        agent(name, model, [ex6.Message("user", prompt), ex6.Message("assistant", reply)]).yolo = False
 
     idle("ASTRA", *ASTRA)
     ctx = agent("opus", "anthropic/claude-opus-5.5")
