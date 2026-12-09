@@ -102,7 +102,7 @@ section > p em { font-style: normal; color: var(--accent); }
 
 /* full-width split: breaks out of main's max-width */
 .split.bleed {
-  width: min(1760px, 100vw - 48px); margin-left: 50%; transform: translateX(-50%);
+  width: min(1760px, 100vw - 128px); margin-left: 50%; transform: translateX(-50%);
   grid-template-columns: auto minmax(0, 1fr);
 }
 .bleed .screen.code {
@@ -162,6 +162,7 @@ footer .fill { flex: 1; }
 
 @media (max-width: 800px) {
   .split, .split.bleed, .split.side { grid-template-columns: 1fr; gap: 40px; }
+  .split.bleed { width: auto; margin-left: 0; transform: none; }
   header { padding-top: 72px; padding-bottom: 48px; }
   .tagline { font-size: 17px; }
   footer .dim { display: none; }
