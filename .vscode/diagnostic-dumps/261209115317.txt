@@ -1,6 +1,0 @@
-Diagnostic Dumper
-Generated: 2026-12-09T14:24:50+13:00
-Workspace: c:\_PROGRAMMING\LLMS\ex6_website
-Errors: 0 | Warnings: 0 | Information: 0 | Hints: 0
-
-No diagnostics.
