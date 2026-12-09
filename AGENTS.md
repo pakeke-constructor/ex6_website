@@ -30,34 +30,37 @@ Below that, text:  "an agent harness that feels like vim"
 
 Then, middle-part is composed of multiple pages or something, showcases each benefit, with left-right split panel side-by-side comparison.
 Each `<n>` section is a section of the page demonstrating an ex6 feature.
-Each part has title, left/right panels, and optional text (below title.)
+Each section has different stuff in it:
 
 <n>
-title: ex6 = explicit.
-text: In ex6, you control every single token. Nothing is hidden. View or change the context window at any point.
-left-panel: claude-code, saying "reply with test 123.". Claude-code uses like 40k tokens.
-right-panel: ex6, saying "reply with test 123.". ex6 uses like 40 tokens.
-</n>
+title: Why a new harness..?
+text: Context-management is really important... but most harnesses hide it away. Watch this:
+left-panel: claude-code image, saying "reply with test 123." The agent replies.
+right-panel: ex6, saying "reply with test 123.". the agent replies.
 
-<n>
-title: Built-in TUI:
-text: (what's more readable to you?)
-left-panel: claude-code: Shows a tonne of bash calls in a super tall panel, highly unreadable
-right-panel: ex6: shows bash-calls, easy to read
+Then, add buttons below that, saying "[Show context]", one on each side.
+They open up a panel showing the WHOLE context window.
+for claude-code, it doesn't need to be entirely accurate; it just needs to show roughly how much.
+for ex6, we should have like maximum of 50 tokens.
 </n>
 
 <n>
 title: multiple agents, natively.
 left: Show multiple agents running.
-right: "You can also see subagents!" Show subagents running, and inspect their ctx windows
+right: "You can also see subagents!" Show subagents running, and inspect their ctx windows.
 </n>
 
 <n>
 title: fully scriptable
-left: show a basic 
+left: show a python code-block for animated rainbow text
+right: rainbow text animated
+(we should already have a `tapes/` section for this)
 </n>
 
 <n>
+title: And I mean FULLY SCRIPTABLE:
+left: show a game of colored pong being played in ex6
+right: show a basic ascii DOOM-like game being played in ex6
 </n>
 
 
