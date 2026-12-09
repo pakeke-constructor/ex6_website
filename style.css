@@ -67,6 +67,9 @@ header { text-align: center; padding-top: 120px; padding-bottom: 72px; }
   display: flex; align-items: center; gap: 16px; padding: 18px 20px;
 }
 .install code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 14px; scrollbar-width: none; }
+section > p a { color: var(--accent); }
+.install.prompt { margin: 24px 0 0; }
+.install.prompt code { white-space: normal; line-height: 1.6; }
 button {
   font: inherit; font-size: 14px; color: var(--dim); background: none; border: 0; cursor: pointer; flex-shrink: 0;
 }

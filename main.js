@@ -1,5 +1,9 @@
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play() : e.target.pause()));
 document.querySelectorAll("video").forEach(v => io.observe(v));
+const SETUP_URL = "TODO_SETUP_LINK"; // TODO: fill in setup instructions link
+const SETUP_PROMPT = `I want to get ex6 (a coding harness) set up. The instructions are at ${SETUP_URL}. Please follow them and get me set up.`;
+document.getElementById("setup-prompt").textContent = SETUP_PROMPT;
+document.getElementById("setup-copy").dataset.copy = SETUP_PROMPT;
 document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => {
   navigator.clipboard.writeText(b.dataset.copy);
   b.textContent = "[copied]";
