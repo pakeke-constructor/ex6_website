@@ -25,7 +25,7 @@ Key features / core values:
 
 ## Landing page structure:
 Top title thing: "ex6", in cool ascii art or smthn.
-Below that, text:  "an agent harness that feels like vim"
+Below that, text:  "Imagine vim, but a coding harness"
 
 
 Then, middle-part is composed of multiple pages or something, showcases each benefit, with left-right split panel side-by-side comparison.
@@ -52,6 +52,8 @@ right: "You can also see subagents!" Show subagents running, and inspect their c
 
 <n>
 title: fully scriptable
+row 1: python code-block creating agents (2 models x writer/reviewer) | screenshot of those agents in ex6
+row 2:
 left: show a python code-block for animated rainbow text
 right: rainbow text animated
 (we should already have a `tapes/` section for this)
@@ -59,8 +61,7 @@ right: rainbow text animated
 
 <n>
 title: And I mean FULLY SCRIPTABLE:
-left: show a game of colored pong being played in ex6
-right: show a basic ascii DOOM-like game being played in ex6
+(a bunch of demos)
 </n>
 
 

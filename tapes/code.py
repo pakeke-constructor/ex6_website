@@ -1,4 +1,4 @@
-# Syntax-highlights demo/script/_ex6/rainbow.py into the code block in index.html (classes styled in style.css: .code .k etc).
+# Syntax-highlights the SRCS files into their code blocks in index.html (classes styled in style.css: .code .k etc).
 #   py tapes/code.py
 import builtins
 import html
@@ -9,7 +9,7 @@ import tokenize
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "demo/script/_ex6/rainbow.py"
+SRCS = {"_ex6/team.py": "demo/team/_ex6/team.py", "_ex6/rainbow.py": "demo/script/_ex6/rainbow.py"}  # block title -> file
 PAGE = ROOT / "index.html"
 BUILTINS = set(dir(builtins))
 
@@ -31,7 +31,7 @@ def highlight(src):
             deco = off(t.start)
         elif t.type == tokenize.COMMENT:
             cls = "c"
-        elif t.type == tokenize.STRING:
+        elif t.type in (tokenize.STRING, tokenize.FSTRING_START, tokenize.FSTRING_MIDDLE, tokenize.FSTRING_END):
             cls = "s"
         elif t.type == tokenize.NUMBER:
             cls = "n"
@@ -55,10 +55,11 @@ def highlight(src):
     return "".join(out).rstrip("\n")
 
 
-page = PAGE.read_text(encoding="utf-8")
-code = highlight(SRC.read_text(encoding="utf-8"))
-new, n = re.subn(r'(<span class="title">_ex6/rainbow\.py</span><pre class="screen code">).*?(</pre>)',
-                 lambda m: m[1] + code + m[2], page, flags=re.S)
-assert n == 1, "code block not found in index.html"
+page = new = PAGE.read_text(encoding="utf-8")
+for title, src in SRCS.items():
+    code = highlight((ROOT / src).read_text(encoding="utf-8"))
+    new, n = re.subn(rf'(<span class="title">{re.escape(title)}</span><pre class="screen code">).*?(</pre>)',
+                     lambda m: m[1] + code + m[2], new, flags=re.S)
+    assert n == 1, f"{title} code block not found in index.html"
 PAGE.write_bytes(new.encode("utf-8"))
 print("updated" if new != page else "unchanged")

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ex6</title>
-<meta name="description" content="an agent harness that feels like vim">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Imagine vim, but a coding harness">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -20,7 +21,7 @@
 
 <header>
 <pre class="logo" aria-label="ex6"></pre>
-  <p class="tagline">an agent harness that feels like vim<span class="cursor">█</span></p>
+  <p class="tagline">Imagine vim, but a coding harness<span class="cursor">█</span></p>
   <div class="box install">
     <span class="title">install</span>
     <code><span class="dim">$</span> curl -O https://raw.githubusercontent.com/pakeke-constructor/ex6/master/ex6.py</code>
@@ -53,6 +54,23 @@
 <section id="scriptable">
   <h2>Fully scriptable:</h2>
   <div class="split bleed">
+    <figure class="box ex6"><span class="title">_ex6/team.py</span><pre class="screen code"><i class="k">import</i> ex6
+<i class="k">from</i> _ex6.models <i class="k">import</i> OPUS_LATEST, SOL_LATEST
+
+<i class="c"># 2 models x 2 roles = 4 agents, on boot.</i>
+
+WRITER = ex6.Message(<i class="s">"system"</i>, <i class="s">"You write code. Keep it simple."</i>)
+REVIEWER = ex6.Message(<i class="s">"system"</i>, <i class="s">"You review code. Be brutal."</i>)
+
+MODELS = {<i class="s">"opus"</i>: OPUS_LATEST, <i class="s">"sol"</i>: SOL_LATEST}
+ROLES = {<i class="s">"writer"</i>: WRITER, <i class="s">"reviewer"</i>: REVIEWER}
+
+<i class="k">def</i> <i class="f">setup</i>(app):
+    <i class="k">for</i> name, model <i class="k">in</i> MODELS.items():
+        <i class="k">for</i> role, prompt <i class="k">in</i> ROLES.items():
+            ctx = ex6.Context(app, <i class="s">f"</i>{name}<i class="s">-</i>{role}<i class="s">"</i>, model, messages=[prompt])
+            app.tui.add_context(ctx)</pre></figure>
+    <figure class="box ex6"><span class="title">ex6</span><div class="screen"><img src="media/team.png" alt="ex6: 4 agents, writer + reviewer per model" loading="lazy"></div></figure>
     <figure class="box ex6"><span class="title">_ex6/rainbow.py</span><pre class="screen code"><i class="k">import</i> colorsys, time
 <i class="k">import</i> ex6
 
