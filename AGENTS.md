@@ -74,7 +74,7 @@ Show, don't tell.
 
 ## Tech stack:
 - Static HTML/CSS. No framework, no build step.
-- Pictures by default (png). Video (webm) only for subagents and the rainbow plugin.
+- Pictures by default (png). Video (webm) only where motion matters: subagents, rainbow plugin, pong/doom.
 - Screenshots are taken with VHS `.tape` scripts.
 
 ## Rules:
@@ -91,3 +91,4 @@ Show, don't tell.
 - `index.html`, `style.css`: the page.
 - `demo/<name>/`: the project a demo runs in.
 - `tapes/<name>.tape` -> `media/<name>.png`
+- `media/ctx-*.js`: full context windows (JS array of {role, name, text} blocks) shown by the [Show context] overlays. JS, not fetch, so it works from file://.
