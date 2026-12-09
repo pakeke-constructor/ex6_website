@@ -46,5 +46,6 @@ version = subprocess.run("claude --version", shell=True, capture_output=True, te
 (clean / "settings.json").write_text(json.dumps({
     "syncClaudeAiSkills": False,
     "syncClaudeAiPlugins": False,
+    "permissions": {"defaultMode": "default"},
 }))
 print(f"ready: {DEMO} {names} (token valid {mins:.0f} min)")

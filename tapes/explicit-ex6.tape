@@ -1,6 +1,10 @@
 # ex6: "reply with test 123.", /dmp, then print the dump (the entire context window).
 Output media/explicit-ex6.webm
 Source tapes/_settings.tape
+# match explicit-cc.tape: panel is shown ~500px wide
+Set FontSize 30
+Set Width 1200
+Set Height 750
 
 Hide
 Type "cd /d %TEMP%\ex6-demo\explicit && cls"
