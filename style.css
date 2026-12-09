@@ -34,6 +34,9 @@ nav, header, main {
 }
 
 nav { display: flex; justify-content: space-between; padding-top: 24px; color: var(--dim); font-size: 15px; }
+nav .links { display: flex; gap: 20px; }
+nav .links a { display: inline-flex; align-items: center; gap: 7px; }
+nav svg { width: 16px; height: 16px; fill: currentColor; }
 
 /* hero */
 header { text-align: center; padding-top: 120px; padding-bottom: 72px; }
