@@ -19,5 +19,7 @@ Sleep 15s
 Screenshot media/tui-cc-running.png
 Wait+Screen@150s /Worked for/
 Sleep 3s
+Ctrl+O
+Sleep 3s
 Screenshot media/tui-cc.png
 Sleep 3s
