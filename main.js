@@ -1,7 +1,7 @@
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play() : e.target.pause()));
 document.querySelectorAll("video").forEach(v => io.observe(v));
-const SETUP_URL = "https://github.com/pakeke-constructor/ex6";
-const SETUP_PROMPT = `Help me install ex6, an open-source coding harness:\n${SETUP_URL}\nRead the README and walk me through the setup steps.`;
+const SETUP_URL = "https://raw.githubusercontent.com/pakeke-constructor/ex6/master/INSTALL.md";
+const SETUP_PROMPT = `Help me install ex6, an open-source coding harness.\nFollow the INSTALL.md instructions: ${SETUP_URL}`;
 document.getElementById("setup-prompt").textContent = SETUP_PROMPT;
 document.getElementById("setup-copy").dataset.copy = SETUP_PROMPT;
 document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => {
