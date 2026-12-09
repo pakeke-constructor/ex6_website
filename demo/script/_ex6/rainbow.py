@@ -1,7 +1,7 @@
 import colorsys, time
 import ex6
 
-# What if we just like, made everything look rainbow?
+# What if we just like, made the text look rainbow?
 # that'd be cool
 
 def rainbow(line):
