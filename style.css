@@ -1,0 +1,36 @@
+:root {
+  --bg: #0c0c0c;
+  --fg: #c8c8c8;
+  --dim: #666;
+  --accent: #7fd88f;
+  --line: #222;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.6 ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+header { text-align: center; margin-bottom: 6rem; }
+.logo { color: var(--accent); display: inline-block; text-align: left; line-height: 1; font-size: clamp(10px, 2.5vw, 18px); }
+header p { color: var(--dim); margin-top: 1rem; }
+
+section { margin-bottom: 6rem; }
+h2 { font-size: 1.1rem; font-weight: normal; color: var(--accent); }
+h2::before { content: "## "; color: var(--dim); }
+section > p { color: var(--dim); margin-top: .25rem; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+@media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
+
+figure { border: 1px solid var(--line); }
+figure video, figure img { display: block; width: 100%; background: #000; aspect-ratio: 16 / 10; }
+figcaption { border-top: 1px solid var(--line); padding: .25rem .75rem; color: var(--dim); font-size: .85rem; }
+
+footer { text-align: center; color: var(--dim); border-top: 1px solid var(--line); padding-top: 2rem; }

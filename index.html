@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ex6</title>
+<meta name="description" content="an agent harness that feels like vim">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<pre class="logo" aria-label="ex6">
+███████╗██╗  ██╗ ██████╗
+██╔════╝╚██╗██╔╝██╔════╝
+█████╗   ╚███╔╝ ███████╗
+██╔══╝   ██╔██╗ ██╔═══██╗
+███████╗██╔╝ ██╗╚██████╔╝
+╚══════╝╚═╝  ╚═╝ ╚═════╝
+</pre>
+<p>an agent harness that feels like vim</p>
+</header>
+
+<main>
+
+<section>
+  <h2>ex6 = explicit.</h2>
+  <p>In ex6, you control every single token. Nothing is hidden. View or change the context window at any point.</p>
+  <div class="split">
+    <figure><video src="media/explicit-cc.webm" autoplay loop muted playsinline></video><figcaption>claude-code</figcaption></figure>
+    <figure><video src="media/explicit-ex6.webm" autoplay loop muted playsinline></video><figcaption>ex6</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>built-in TUI.</h2>
+  <p>what's more readable to you?</p>
+  <div class="split">
+    <figure><video src="media/tui-cc.webm" autoplay loop muted playsinline></video><figcaption>claude-code</figcaption></figure>
+    <figure><video src="media/tui-ex6.webm" autoplay loop muted playsinline></video><figcaption>ex6</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>multiple agents, natively.</h2>
+  <div class="split">
+    <figure><video src="media/agents.webm" autoplay loop muted playsinline></video><figcaption>many agents, one control plane</figcaption></figure>
+    <figure><video src="media/subagents.webm" autoplay loop muted playsinline></video><figcaption>you can also see subagents!</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>fully scriptable.</h2>
+  <div class="split">
+    <figure><video src="media/script-code.webm" autoplay loop muted playsinline></video><figcaption>a plugin</figcaption></figure>
+    <figure><video src="media/script-result.webm" autoplay loop muted playsinline></video><figcaption>the result</figcaption></figure>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>one python file. &lt;5000 lines. just copy it.</p>
+</footer>
+
+<script>
+// only play videos that are on screen
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play() : e.target.pause()));
+document.querySelectorAll("video").forEach(v => io.observe(v));
+</script>
+</body>
+</html>

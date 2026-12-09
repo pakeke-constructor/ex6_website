@@ -69,3 +69,18 @@ picture or video is worth 1000 words.
 Show, don't tell.
 
 
+## Tech stack:
+- Plain static HTML/CSS. No framework, no build step, near-zero JS (only play/pause videos on scroll).
+- Monospace font everywhere (system `ui-monospace` stack, nothing downloaded).
+- Recordings: VHS (charmbracelet/vhs) `.tape` scripts -> webm (video) + png (stills). Run inside WSL (Ubuntu): `vhs tapes/<name>.tape` from repo root.
+- Ship webm, not gif (gifs of terminals are 10-50x larger).
+- claude-code recordings use `CLAUDE_CONFIG_DIR=/tmp/ex6-demo/claude-clean` so user extensions/MCP/CLAUDE.md stay disabled.
+- Hosting: GitHub Pages / Cloudflare Pages (static).
+
+## Layout:
+- `index.html`: the whole page. One `<section>` per feature, `.split` = left/right panels.
+- `style.css`: dark theme; colors in `:root` vars.
+- `tapes/`: one `.tape` per panel, named `<section>-<side>.tape` (eg `explicit-cc`, `explicit-ex6`). All `Source tapes/_settings.tape` so both sides match in size/font/theme.
+- `media/`: generated output from tapes. Filenames match tape names; `index.html` references them.
+
+
