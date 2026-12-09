@@ -117,6 +117,13 @@ section > p em { font-style: normal; color: var(--accent); }
 .ex6 + .show-ctx, .controls .show-ctx { background: var(--accent); }
 .show-ctx:hover { color: var(--bg); filter: brightness(1.15); }
 
+.features { margin-top: 40px; border-collapse: collapse; font-size: 16px; }
+.features td { padding: 10px 32px 10px 0; border-bottom: 1px solid var(--line); }
+.features td:first-child { color: var(--fg); }
+.features td:last-child { color: var(--dim); }
+.features button { font-size: 16px; color: var(--accent); padding: 0; }
+.features button:hover { filter: brightness(1.3); }
+
 /* context popup */
 #ctx {
   position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 24px;
@@ -138,6 +145,7 @@ section > p em { font-style: normal; color: var(--accent); }
 .msg.user { --c: #61afef; }
 .msg.assistant { --c: var(--accent); }
 .msg.help { --c: var(--accent); }
+.msg.file { --c: var(--accent); }
 .msg.help > pre { font-size: 13px; line-height: 1.8; color: var(--dim); }
 .msg.help i { font-style: normal; color: var(--accent); }
 .msg.help .faint { color: var(--faint); }
