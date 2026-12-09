@@ -1,4 +1,4 @@
-import functools, itertools, time
+import functools, itertools, random, time
 from types import SimpleNamespace
 import ex6
 from ex6 import Context, LLMResult, ResponseChunk
@@ -133,12 +133,90 @@ def subagent(ctx, msg, fork=True):
     return T.subagent(ctx, msg, fork)
 
 
+# Spoofed earlier history, so agents aren't blank: past chats about the same todo repo, mostly edit_file calls.
+PAST_PROMPTS = [
+    "make `done` validate the index", "add a `--json` flag to list", "rename `show` to `render`", "add due dates to items",
+    "make save atomic", "add an `undo` command", "sort done items last", "add `edit <n> <text>`", "add priorities (high/low)",
+    "close the file handles in store.py", "write tests for show()", "colour done items green", "support a TODO_PATH env var",
+    "add `clear` to drop done items", "fix the failing test", "add type hints everywhere", "make `add` reject empty text",
+]
+PAST_REPLIES = [
+    "Done. Tests pass.", "Done: 3 files changed, all tests green.", "Added, plus a test for it.", "Fixed. `py -m unittest -q` passes.",
+    "Done. Also tidied `main`'s arg parsing.", "Implemented; README updated too.", "Done, behaviour unchanged otherwise.",
+]
+PAST_NOTES = ["", "", "", "Reading the code first.", "Small change.", "Now the tests.", "Fixing that.", "Checking callers.", "One more spot."]
+EDITS = [
+    ("todo.py", "def done(items, n):\n    items[n][\"done\"] = True",
+     "def done(items, n):\n    if not 0 <= n < len(items):\n        raise SystemExit(f\"no item {n}\")\n    items[n][\"done\"] = True"),
+    ("todo.py", "    elif cmd == \"done\":\n        done(items, int(argv[2]))",
+     "    elif cmd == \"done\":\n        done(items, int(argv[2]))\n    elif cmd == \"rm\":\n        items.pop(int(argv[2]))\n    elif cmd == \"clear\":\n        items[:] = [i for i in items if not i[\"done\"]]"),
+    ("todo.py", "def add(items, text):\n    items.append({\"text\": text, \"done\": False})",
+     "def add(items, text, due=None, prio=\"low\"):\n    if not text.strip():\n        raise SystemExit(\"empty todo\")\n    items.append({\"text\": text, \"done\": False, \"due\": due, \"prio\": prio})"),
+    ("todo.py", "        mark = \"x\" if item[\"done\"] else \" \"", "        mark = GREEN + \"x\" + RESET if item[\"done\"] else \" \""),
+    ("todo.py", "def show(items):", "def render(items):"),
+    ("todo.py", "import sys\n", "import json\nimport sys\n\nGREEN, RESET = \"\\033[32m\", \"\\033[0m\"\n"),
+    ("store.py", "PATH = \"todo.json\"", "PATH = os.environ.get(\"TODO_PATH\", \"todo.json\")"),
+    ("store.py", "    return json.load(open(PATH))", "    with open(PATH) as f:\n        return json.load(f)"),
+    ("store.py", "def save(items):\n    json.dump(items, open(PATH, \"w\"))",
+     "def save(items):\n    tmp = PATH + \".tmp\"\n    with open(tmp, \"w\") as f:\n        json.dump(items, f, indent=2)\n    os.replace(tmp, PATH)"),
+    ("test_todo.py", "        done(items, 1)\n        self.assertTrue(items[0][\"done\"])", "        done(items, 1)\n        self.assertTrue(items[1][\"done\"])"),
+    ("test_todo.py", "if __name__ == \"__main__\":",
+     "    def test_clear_drops_done(self):\n        items = [{\"text\": \"a\", \"done\": True}, {\"text\": \"b\", \"done\": False}]\n        clear(items)\n        self.assertEqual([i[\"text\"] for i in items], [\"b\"])\n\n\nif __name__ == \"__main__\":"),
+    ("test_todo.py", "from todo import add, done", "from todo import add, clear, done, render"),
+]
+BASH = [
+    ("py -m unittest -q", "----------------------------------------------------------------------\nRan 4 tests in 0.003s\n\nOK"),
+    ("py -m unittest -q", "F.\n======================================================================\nFAIL: test_done_is_one_based\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nFAILED (failures=1)"),
+    ("git diff --stat", " store.py | 9 ++++++---\n todo.py  | 6 ++++--\n 2 files changed, 11 insertions(+), 4 deletions(-)"),
+    ("py todo.py add buy milk", "0. [ ] buy milk"),
+    ("git status --short", " M todo.py\n M test_todo.py"),
+]
+
+
+def fake_history(rng, exchanges):
+    msgs, ids = [], itertools.count()
+
+    def step():
+        kind = rng.choices(["edit_file", "read_file", "bash", "search"], [6, 2, 2, 1])[0]
+        if kind == "edit_file":
+            f, s, r = rng.choice(EDITS)
+            args, result = {"file": f, "search": s, "replace": r}, f"Updated {f}"
+        elif kind == "read_file":
+            f = rng.choice(["todo.py", "store.py", "test_todo.py"])
+            args, result = {"path": f}, open(f).read()
+        elif kind == "bash":
+            cmd, result = rng.choice(BASH)
+            args = {"command": cmd}
+        else:
+            pat = rng.choice(["done", "PATH", "save", "items"])
+            args, result = {"pattern": pat, "file_glob": "**/*.py"}, f"todo.py:\n 10: {pat}"
+        return {"id": f"past-{next(ids)}", "name": kind, "args": args}, result
+
+    for _ in range(exchanges):
+        msgs.append(ex6.Message("user", rng.choice(PAST_PROMPTS)))
+        for _ in range(rng.randint(2, 5)):
+            calls = list({repr(c["args"]): (c, r) for c, r in (step() for _ in range(rng.choice([1, 1, 2, 3])))}.values())
+            msgs.append(ex6.Message("assistant", rng.choice(PAST_NOTES), tool_calls=[c for c, _ in calls]))
+            msgs += [ex6.Message("tool", r, tool_call_id=c["id"]) for c, r in calls]
+        msgs.append(ex6.Message("assistant", rng.choice(PAST_REPLIES)))
+    return msgs
+
+
+# each agent's context is a fixed random 0-100k: spoofed history above, padded with an invisible base. Subagents inherit the base (ctx.data is copied on fork).
+_sizes = random.Random(6)
+_history = random.Random(1)
+_token_count = Context.token_count
+Context.token_count = lambda self: self.data.get("demo:base_tokens", 0) + _token_count(self)
+
+
 def setup(app: ex6.App):
     tools = READ + WRITE + SHELL + [subagent]
 
     def agent(name, model, history=()):
+        size = _sizes.randrange(100_000)
         c = Context(app, name, model=model, reasoning="low", invoke_llm=invoke_scripted,
-                    messages=[SYSTEM.with_tools(tools), ENV_PROMPT, *history])
+                    messages=[SYSTEM.with_tools(tools), ENV_PROMPT, *fake_history(_history, 2 + size // 10_000), *history])
+        c.data["demo:base_tokens"] = max(0, size - _token_count(c))
         c.yolo = True
         return app.tui.add_context(c)
 
