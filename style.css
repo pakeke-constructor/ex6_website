@@ -87,6 +87,7 @@ section > p { color: #b8bcc0; margin-top: 12px; font-size: 17px; }
 .code .n { color: #d19a66; }
 .code .s { color: #98c379; }
 .code .d { color: #e5c07b; }
+.code .c { color: #7f848e; }
 
 /* full-width split: breaks out of main's max-width */
 .split.bleed {

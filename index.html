@@ -30,8 +30,8 @@
 <main>
 
 <section id="explicit">
-  <h2>why a new harness..?</h2>
-  <p>Context-management is really important... but most harnesses hide it away.<br>Watch this:</p>
+  <h2>Wanna peek behind the curtain..?</h2>
+  <p>Context-management is important, but most harnesses hide it.<br>Take a look if you don't believe me.<br/>See how bloated it can get.</p>
   <div class="split">
     <div>
       <figure class="box"><span class="title">claude-code</span><div class="screen"><img src="media/explicit-cc.png" alt="claude-code: reply with test 123." loading="lazy"></div></figure>
@@ -39,7 +39,7 @@
     </div>
     <div>
       <figure class="box ex6"><span class="title">ex6</span><div class="screen"><img src="media/explicit-ex6.png" alt="ex6: reply with test 123." loading="lazy"></div></figure>
-      <button class="show-ctx" data-ctx="ctx-ex6" data-name="ex6" data-tokens="32 tokens">Show context</button>
+      <button class="show-ctx" data-ctx="ctx-ex6" data-name="ex6" data-tokens="80 tokens">Show context</button>
     </div>
   </div>
 </section>
@@ -55,6 +55,8 @@
     <figure class="box ex6"><span class="title">_ex6/rainbow.py</span><pre class="screen code"><i class="k">import</i> colorsys, time
 <i class="k">import</i> ex6
 
+<i class="c"># What if we just like, made the text look rainbow?</i>
+<i class="c"># that'd be cool</i>
 
 <i class="k">def</i> <i class="f">rainbow</i>(line):
     <i class="k">def</i> <i class="f">draw</i>(buf, x, y, w):

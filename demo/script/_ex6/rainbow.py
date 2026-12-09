@@ -1,6 +1,8 @@
 import colorsys, time
 import ex6
 
+# What if we just like, made everything look rainbow?
+# that'd be cool
 
 def rainbow(line):
     def draw(buf, x, y, w):

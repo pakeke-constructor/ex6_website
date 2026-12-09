@@ -5,6 +5,7 @@
 #
 # Per tape <name>:
 # 1. copies demo/<demo>/ to %TEMP%/ex6-demo/<demo>/ (outside any repo) + git init. <demo> = the dir the tape cd's into.
+#    If demo/<demo>.patch exists: commit, then apply it (uncommitted changes, eg for `git diff`).
 #    Tapes that run claude-code also get %TEMP%/ex6-demo/claude-clean: stock config (no CLAUDE.md, plugins, statusline,
 #    synced skills), with only the current OAuth access token (no refresh token, so your real login is never rotated).
 # 2. vhs tapes/<name>.tape. Every tape writes raw PNG frames to tapes/_frames/<name>/.
@@ -35,7 +36,13 @@ def setup_demo(demo):
     dst = DEMO / demo
     shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(ROOT / "demo" / demo, dst, ignore=shutil.ignore_patterns("__pycache__"))
-    subprocess.run(["git", "init", "-q"], cwd=dst, check=True)
+    git = lambda *args: subprocess.run(["git", "-c", "user.name=demo", "-c", "user.email=demo@ex6", *args], cwd=dst, check=True)
+    git("init", "-q")
+    patch = ROOT / f"demo/{demo}.patch"
+    if patch.exists():  # uncommitted work for the demo to show
+        git("add", "-A")
+        git("commit", "-qm", "init")
+        git("apply", str(patch))
 
 
 def setup_claude():

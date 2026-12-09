@@ -1,0 +1,72 @@
+diff --git a/store.py b/store.py
+index 37afd85..d2e1b5a 100644
+--- a/store.py
++++ b/store.py
+@@ -1,14 +1,17 @@
+ import json
+ import os
+ 
+-PATH = "todo.json"
++PATH = os.path.join(os.path.dirname(__file__), "todo.json")
+ 
+ 
+ def load():
+     if not os.path.exists(PATH):
+         return []
+-    return json.load(open(PATH))
++    with open(PATH) as f:
++        return json.load(f)
+ 
+ 
+ def save(items):
+-    json.dump(items, open(PATH, "w"))
++    with open(PATH + ".tmp", "w") as f:
++        json.dump(items, f)
++    os.replace(PATH + ".tmp", PATH)
+diff --git a/test_todo.py b/test_todo.py
+index d188b08..03dd813 100644
+--- a/test_todo.py
++++ b/test_todo.py
+@@ -8,13 +8,17 @@ class TodoTest(unittest.TestCase):
+         add(items, "buy milk")
+         self.assertEqual(items, [{"text": "buy milk", "done": False}])
+ 
+-    def test_done_is_one_based(self):
++    def test_done_is_zero_based(self):
+         items = []
+         add(items, "a")
+         add(items, "b")
+-        done(items, 1)
++        done(items, 0)
+         self.assertTrue(items[0]["done"])
+ 
++    def test_done_bad_index(self):
++        with self.assertRaises(SystemExit):
++            done([], 3)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/todo.py b/todo.py
+index 5a45680..ce001a1 100644
+--- a/todo.py
++++ b/todo.py
+@@ -7,6 +7,8 @@ def add(items, text):
+ 
+ 
+ def done(items, n):
++    if not 0 <= n < len(items):
++        sys.exit(f"no item {n}")
+     items[n]["done"] = True
+ 
+ 
+@@ -24,7 +26,8 @@ def main(argv):
+     elif cmd == "done":
+         done(items, int(argv[2]))
+     show(items)
+-    save(items)
++    if cmd != "list":
++        save(items)
+ 
+ 
+ if __name__ == "__main__":
