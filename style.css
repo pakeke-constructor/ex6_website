@@ -81,6 +81,10 @@ section > .split + p { margin-top: 72px; }
 section > p em { font-style: normal; color: var(--accent); }
 
 .wide { margin-top: 48px; }
+.controls { display: inline-block; margin-top: 32px; padding: 18px 24px 16px; }
+.controls pre { font: inherit; font-size: 15px; line-height: 1.8; color: var(--dim); }
+.controls i { font-style: normal; color: var(--accent); }
+.controls .faint { color: var(--faint); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 48px; }
 
 .screen { aspect-ratio: 16 / 10; background: var(--screen); margin: 1px; }
