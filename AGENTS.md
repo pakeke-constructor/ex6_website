@@ -38,10 +38,10 @@ text: Context-management is really important... but most harnesses hide it away.
 left-panel: claude-code image, saying "reply with test 123." The agent replies.
 right-panel: ex6, saying "reply with test 123.". the agent replies.
 
-Then, add buttons below that, saying "[Show context]", one on each side.
-They open up a panel showing the WHOLE context window.
-for claude-code, it doesn't need to be entirely accurate; it just needs to show roughly how much.
-for ex6, we should have like maximum of 50 tokens.
+Then, add buttons below that, saying "[Show context]", one below each panel.
+The buttons open up a full-screen overlay showing the WHOLE context window in plaintext.
+for claude-code, the tokens don't need to be entirely accurate; we just need to show roughly how big.
+for ex6, the ctx window should have like maximum of 50 tokens.
 </n>
 
 <n>
